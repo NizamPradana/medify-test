@@ -1,4 +1,4 @@
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     @csrf
     @if($method == 'edit')
     <div class="form-group">
@@ -46,6 +46,50 @@
             <optio @if($selected == 'Umum') selected @endif>Umum</option>
             <optio @if($selected == 'ATK') selected @endif>ATK</option>
         </select>
+    </div>
+
+    @if($method == 'edit')
+    @if($item->gambar != NULL)
+        <img src="{{ asset('storage/images/'.$item->gambar) }}" width="100" class="mb-2">
+    @endif
+    @endif
+
+
+    @php
+    $selectedCategories = [];
+
+    if ($method == 'edit' && $item) {
+        $selectedCategories = $item->categories->pluck('id')->toArray();
+    }
+    @endphp
+
+    <div class="form-group">
+        <label>Kategori</label>
+
+        @foreach($categories as $cat)
+            <div class="form-check">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="categories[]"
+                    value="{{ $cat->id }}"
+                    id="cat{{ $cat->id }}"
+                    {{ in_array($cat->id, $selectedCategories) ? 'checked' : '' }}
+                >
+                <label class="form-check-label" for="cat{{ $cat->id }}">
+                    {{ $cat->nama }} ({{ $cat->kode }})
+                </label>
+            </div>
+        @endforeach
+    </div>
+
+
+
+
+
+    <div class="form-group">
+        <label for="">Gambar</label>
+        <input type="file" name="gambar" class="form-control">
     </div>
 
     <button class="btn btn-primary mt-3">Submit</button>

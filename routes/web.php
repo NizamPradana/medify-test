@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\MasterItemsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,3 +33,16 @@ Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsControl
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+
+Route::get('/category', [App\Http\Controllers\CategoryController::class, 'index']);
+Route::get('/category/search', [App\Http\Controllers\CategoryController::class, 'search']);
+Route::get('/category/form/{method}/{id?}', [App\Http\Controllers\CategoryController::class, 'formView']);
+Route::post('/category/form/{method}/{id?}', [App\Http\Controllers\CategoryController::class, 'formSubmit']);
+Route::get('/category/view/{kode}', [App\Http\Controllers\CategoryController::class, 'singleView']);
+Route::get('/category/delete/{id}', [App\Http\Controllers\CategoryController::class, 'delete']);
+
+
+Route::get('/category/{id}/print',[CategoryController::class, 'printPdf'])->name('categories.print');
+
+Route::get('/master-items/export/excel',[MasterItemsController::class, 'exportExcel'])->name('master-items.export.excel');
+
